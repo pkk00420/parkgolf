@@ -16,8 +16,6 @@ export function useBGM() {
 export default function BGMProvider({ children }: { children: React.ReactNode }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
-  // 자동재생이 차단됐을 때 첫 인터랙션에서 재생하기 위한 플래그
-  const pendingAutoplay = useRef(false);
 
   useEffect(() => {
     const audio = new Audio('/bgm/%EC%97%89%EB%8D%A9%EC%9D%B4%20%EB%BB%A5%EC%8A%A4%EC%9C%99.mp3');
@@ -25,25 +23,25 @@ export default function BGMProvider({ children }: { children: React.ReactNode })
     audio.volume = 0.35;
     audioRef.current = audio;
 
-    // 자동재생 시도
-    audio.play().then(() => {
-      setIsPlaying(true);
-    }).catch(() => {
-      // 브라우저가 차단 — 첫 클릭 시 재생 대기
-      pendingAutoplay.current = true;
-    });
-
-    const handleFirstInteraction = () => {
-      if (!pendingAutoplay.current) return;
-      pendingAutoplay.current = false;
-      audio.play().then(() => setIsPlaying(true)).catch(() => {});
-      document.removeEventListener('click', handleFirstInteraction);
-    };
-    document.addEventListener('click', handleFirstInteraction);
+    // muted 상태로 재생 시작 → 브라우저 autoplay 정책 우회 → 즉시 unmute
+    audio.muted = true;
+    audio.play()
+      .then(() => {
+        audio.muted = false;
+        setIsPlaying(true);
+      })
+      .catch(() => {
+        // muted 재생도 차단된 경우 — 첫 클릭 시 재생
+        audio.muted = false;
+        const handleFirstClick = () => {
+          audio.play().then(() => setIsPlaying(true)).catch(() => {});
+          document.removeEventListener('click', handleFirstClick);
+        };
+        document.addEventListener('click', handleFirstClick);
+      });
 
     return () => {
       audio.pause();
-      document.removeEventListener('click', handleFirstInteraction);
     };
   }, []);
 

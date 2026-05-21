@@ -81,18 +81,19 @@ export default function Header() {
                   : 'border-gray-200 text-brand-gray hover:border-brand-green hover:text-brand-green'
               }`}
             >
+              {isPlaying && (
+                <span className="absolute inset-0 rounded-full animate-ping opacity-20 bg-brand-green" />
+              )}
               {isPlaying ? (
-                <>
-                  {/* 재생 중 — 음표 + 펄스 */}
-                  <span className="absolute inset-0 rounded-full animate-ping opacity-25 bg-brand-green" />
-                  <svg className="w-4 h-4 relative z-10" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M9 9v6h-2V9h2zm4-2v10h-2V7h2zm4 4v4h-2v-4h2zM12 3a9 9 0 100 18A9 9 0 0012 3zm0-2a11 11 0 110 22A11 11 0 0112 1z"/>
-                  </svg>
-                </>
+                /* Pause 아이콘 — 두 개의 수직 바 */
+                <svg className="w-4 h-4 relative z-10" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="5" y="4" width="4" height="16" rx="1" />
+                  <rect x="15" y="4" width="4" height="16" rx="1" />
+                </svg>
               ) : (
-                /* 멈춤 — 음소거 아이콘 */
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M9 9v6h-2V9h2zm10.41-5.41l-1.42 1.42A8.96 8.96 0 0121 12a8.96 8.96 0 01-3 6.59l1.42 1.42A10.96 10.96 0 0023 12c0-3.04-1.23-5.79-3.22-7.79zm-2.83 2.83l-1.41 1.41A5.97 5.97 0 0117 12a5.97 5.97 0 01-1.83 4.34l1.41 1.41A7.97 7.97 0 0019 12a7.97 7.97 0 00-2.42-5.58zM3 3L1.59 4.41 6 8.83V9H4v6h2l3 3v-3.17l4.18 4.17C12.79 19.63 12.4 20 12 20c-.87 0-1.68-.24-2.38-.65L8.2 20.77C9.19 21.55 10.55 22 12 22c1.1 0 2.12-.3 3-.8l1.59 1.59L18 21.17l-15-15L3 3zM12 4L9.91 6.09 12 8.18V4z" />
+                /* Play 아이콘 — 오른쪽 삼각형 */
+                <svg className="w-4 h-4 relative z-10" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.14v14l11-7-11-7z" />
                 </svg>
               )}
             </button>
@@ -116,16 +117,16 @@ export default function Header() {
               }`}
             >
               {isPlaying && (
-                <span className="absolute inset-0 rounded-full animate-ping opacity-25 bg-brand-green" />
+                <span className="absolute inset-0 rounded-full animate-ping opacity-20 bg-brand-green" />
               )}
               {isPlaying ? (
                 <svg className="w-4 h-4 relative z-10" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M9 9v6h-2V9h2zm4-2v10h-2V7h2zm4 4v4h-2v-4h2zM12 3a9 9 0 100 18A9 9 0 0012 3zm0-2a11 11 0 110 22A11 11 0 0112 1z"/>
+                  <rect x="5" y="4" width="4" height="16" rx="1" />
+                  <rect x="15" y="4" width="4" height="16" rx="1" />
                 </svg>
               ) : (
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="1" y1="1" x2="23" y2="23" />
-                  <path d="M9 9v3m0 3v.01M15 9.34V4l-4 4H7a2 2 0 00-2 2v4a2 2 0 002 2h.28M19.07 4.93A10 10 0 0121 12a9.97 9.97 0 01-2.93 7.07M15 15.65A5 5 0 0017 12a4.98 4.98 0 00-.93-2.9" />
+                <svg className="w-4 h-4 relative z-10" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.14v14l11-7-11-7z" />
                 </svg>
               )}
             </button>
