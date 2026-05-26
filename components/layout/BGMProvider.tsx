@@ -23,23 +23,6 @@ export default function BGMProvider({ children }: { children: React.ReactNode })
     audio.volume = 0.35;
     audioRef.current = audio;
 
-    // muted 상태로 재생 시작 → 브라우저 autoplay 정책 우회 → 즉시 unmute
-    audio.muted = true;
-    audio.play()
-      .then(() => {
-        audio.muted = false;
-        setIsPlaying(true);
-      })
-      .catch(() => {
-        // muted 재생도 차단된 경우 — 첫 클릭 시 재생
-        audio.muted = false;
-        const handleFirstClick = () => {
-          audio.play().then(() => setIsPlaying(true)).catch(() => {});
-          document.removeEventListener('click', handleFirstClick);
-        };
-        document.addEventListener('click', handleFirstClick);
-      });
-
     return () => {
       audio.pause();
     };
