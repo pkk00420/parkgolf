@@ -15,7 +15,7 @@ export const instructors: Instructor[] = [
     name: '김민준 강사',
     role: '수석 강사',
     branch: '서울 강남점',
-    image: 'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=400&q=80',
+    image: '/images/teacher-1.png',
     career: ['파크골프 지도 경력 8년', '前 국가대표 선수', '어린이 스포츠 교육 전문'],
     certifications: ['파크골프 1급 지도자', '체육 교사 자격', '응급처치 전문'],
     message:
@@ -26,7 +26,7 @@ export const instructors: Instructor[] = [
     name: '이수진 강사',
     role: '유아부 전문 강사',
     branch: '경기 분당점',
-    image: 'https://images.unsplash.com/photo-1494790108755-2616b612b47c?w=400&q=80',
+    image: '/images/teacher-2.jpeg',
     career: ['유아체육 전공', '파크골프 지도 6년', '유아부 커리큘럼 개발'],
     certifications: ['파크골프 1급 지도자', '유아체육 지도사', '놀이치료사 2급'],
     message:

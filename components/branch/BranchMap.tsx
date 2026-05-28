@@ -49,31 +49,74 @@ export default function BranchMap() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-          {/* 지도 영역 (네이버 지도 API 연동 예정) */}
+          {/* 지도 영역 */}
           <div className="lg:col-span-3">
-            <div className="relative h-[450px] bg-brand-cream rounded-2xl overflow-hidden border border-gray-200">
-              {/* 지도 플레이스홀더 */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8">
-                <div className="text-5xl mb-4">🗺️</div>
-                <h3 className="font-black text-brand-dark text-xl mb-2">네이버 지도 연동 예정</h3>
-                <p className="text-brand-gray text-sm max-w-xs">
-                  실제 서비스 시 네이버 지도 API를 연동하여 전국 가맹점 위치를 지도에서 확인할 수 있습니다.
-                </p>
-                <div className="mt-6 flex flex-wrap justify-center gap-2">
-                  {filtered.map((branch) => (
-                    <button
-                      key={branch.id}
-                      onClick={() => setSelectedBranch(branch)}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
-                        selectedBranch?.id === branch.id
-                          ? 'bg-brand-green text-white'
-                          : 'bg-white text-brand-dark border border-gray-200 hover:border-brand-green'
-                      }`}
-                    >
-                      📍 {branch.name}
-                    </button>
-                  ))}
+            <div className="relative h-[450px] rounded-2xl overflow-hidden border border-gray-200 bg-[#e8efe0]">
+              {/* 지도 배경 격자 */}
+              <svg className="absolute inset-0 w-full h-full opacity-30" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#2E7D32" strokeWidth="0.5"/>
+                  </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+              </svg>
+
+              {/* 도로 모양 장식 */}
+              <svg className="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+                <line x1="0" y1="55%" x2="100%" y2="55%" stroke="#2E7D32" strokeWidth="8"/>
+                <line x1="35%" y1="0" x2="35%" y2="100%" stroke="#2E7D32" strokeWidth="5"/>
+                <line x1="70%" y1="30%" x2="100%" y2="50%" stroke="#2E7D32" strokeWidth="4"/>
+              </svg>
+
+              {/* 선택된 지점 or 기본 본사 정보 */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center p-6">
+                <div className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-sm">
+                  {selectedBranch ? (
+                    <>
+                      <div className="flex items-center gap-2 mb-3">
+                        <span className="w-8 h-8 bg-brand-orange rounded-full flex items-center justify-center text-white text-sm font-black">📍</span>
+                        <div>
+                          <p className="font-black text-brand-dark text-base">{selectedBranch.name}</p>
+                          <span className="text-xs bg-brand-green/10 text-brand-green font-bold px-2 py-0.5 rounded-full">{selectedBranch.region}</span>
+                        </div>
+                      </div>
+                      <p className="text-brand-gray text-sm mb-1">{selectedBranch.address}</p>
+                      <p className="text-brand-gray text-sm mb-4">{selectedBranch.phone}</p>
+                      <a
+                        href={`https://map.naver.com/v5/search/${encodeURIComponent(selectedBranch.address)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 w-full bg-[#03C75A] hover:bg-[#02b351] text-white font-bold py-2.5 rounded-xl text-sm transition-colors"
+                      >
+                        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-white"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        네이버 지도에서 보기
+                      </a>
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex items-center gap-2 mb-3">
+                        <span className="w-8 h-8 bg-brand-green rounded-full flex items-center justify-center text-white text-sm font-black">본</span>
+                        <div>
+                          <p className="font-black text-brand-dark text-base">유아파크골프 본사</p>
+                          <span className="text-xs bg-brand-green/10 text-brand-green font-bold px-2 py-0.5 rounded-full">광주 서구</span>
+                        </div>
+                      </div>
+                      <p className="text-brand-gray text-sm mb-1">광주광역시 서구 동림2지구길5 1층</p>
+                      <p className="text-brand-gray text-sm mb-4">대한인성교육 연구원</p>
+                      <a
+                        href={`https://map.naver.com/v5/search/${encodeURIComponent('광주광역시 서구 동림2지구길5 대한인성교육연구원')}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 w-full bg-[#03C75A] hover:bg-[#02b351] text-white font-bold py-2.5 rounded-xl text-sm transition-colors"
+                      >
+                        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-white"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        네이버 지도에서 보기
+                      </a>
+                    </>
+                  )}
                 </div>
+                <p className="text-brand-dark/40 text-xs mt-3">좌측 목록에서 지점을 선택하면 위치를 확인할 수 있습니다</p>
               </div>
             </div>
           </div>

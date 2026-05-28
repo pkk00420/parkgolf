@@ -84,17 +84,18 @@ export default function Footer() {
 
           {/* 고객센터 */}
           <div>
-            <h4 className="font-bold text-sm uppercase tracking-wider text-white/40 mb-4">
-              고객센터
-            </h4>
+            {/*<h4 className="font-bold text-sm uppercase tracking-wider text-white/40 mb-4">*/}
+            {/*  고객센터*/}
+            {/*</h4>*/}
             <div className="space-y-3">
               <div>
-                <p className="text-2xl font-black text-brand-orange">1588-0000</p>
+                <p className="text-2xl font-black text-brand-orange">511-0000</p>
                 <p className="text-white/50 text-xs mt-1">평일 09:00 ~ 18:00 (주말·공휴일 휴무)</p>
               </div>
               <div className="text-sm text-white/60 space-y-1">
-                <p>📧 info@parkgolf-kids.co.kr</p>
-                <p>📍 서울특별시 강남구 테헤란로 123</p>
+                <p>pok0420@daum.net</p>
+                <p>광주광역시 서구 동림2지구길5 1층</p>
+                <p>사업자등록번호 601-32-10113</p>
               </div>
               <Link
                 href="/branch#trial-form"

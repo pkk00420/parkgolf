@@ -30,6 +30,7 @@ const config: Config = {
         'counter-up': 'counterUp 2s ease-out forwards',
         'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
         'slide-in': 'slideIn 0.5s ease-out forwards',
+        'marquee': 'marquee 7s linear infinite',
       },
       keyframes: {
         counterUp: {
@@ -43,6 +44,10 @@ const config: Config = {
         slideIn: {
           from: { opacity: '0', transform: 'translateX(-20px)' },
           to: { opacity: '1', transform: 'translateX(0)' },
+        },
+        marquee: {
+          from: { transform: 'translateX(300%)' },
+          to: { transform: 'translateX(-300%)' },
         },
       },
     },

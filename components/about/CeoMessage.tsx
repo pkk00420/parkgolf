@@ -17,9 +17,9 @@ export default function CeoMessage() {
           <div className="flex flex-col md:flex-row gap-10 items-start">
             {/* 사진 */}
             <div className="flex-shrink-0 flex flex-col items-center gap-3">
-              <div className="relative w-40 h-40 rounded-2xl overflow-hidden shadow-lg">
+              <div className="relative w-40 h-40 rounded-2xl overflow-hidden shadow-2xl">
                 <Image
-                  src="/images/ceo.jpeg"
+                  src="/images/ceo.png"
                   alt="대표이사 박옥희"
                   fill
                   className="object-cover"

@@ -71,6 +71,10 @@ export default function Header() {
 
           {/* CTA 버튼 + BGM 버튼 (데스크톱) */}
           <div className="hidden md:flex items-center gap-3">
+            {/* 곡명 마퀴 */}
+            <div className={`overflow-hidden w-28 ${isHome && !scrolled ? 'text-white/70' : 'text-brand-gray'}`}>
+              <span className="inline-block whitespace-nowrap text-xs animate-marquee">♪ 엉덩이 뻥스윙</span>
+            </div>
             {/* BGM 토글 버튼 */}
             <button
               onClick={toggle}
@@ -107,6 +111,10 @@ export default function Header() {
 
           {/* 모바일: BGM 버튼 + 햄버거 */}
           <div className="md:hidden flex items-center gap-2">
+            {/* 곡명 마퀴 */}
+            <div className={`overflow-hidden w-20 ${isHome && !scrolled ? 'text-white/70' : 'text-brand-gray'}`}>
+              <span className="inline-block whitespace-nowrap text-xs animate-marquee">♪ 엉덩이 뻥스윙</span>
+            </div>
             <button
               onClick={toggle}
               aria-label={isPlaying ? 'BGM 끄기' : 'BGM 켜기'}
