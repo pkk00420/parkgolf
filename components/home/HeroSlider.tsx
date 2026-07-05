@@ -24,7 +24,7 @@ const slides: Slide[] = [
     src: '/images/1.jpeg',
     alt: '어린이 파크골프 수업',
     badge: '🌿 자연 속 스포츠 교육',
-    title: '자연에서 배우는\n어린이 파크골프',
+    title: '자연에서 배우는\n유아파크골프',
     subtitle: '안전하고 즐거운 스포츠 교육으로\n우리 아이의 건강한 성장을 응원합니다',
   },
   {
