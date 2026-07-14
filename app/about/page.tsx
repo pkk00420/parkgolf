@@ -33,8 +33,8 @@ export default function AboutPage() {
       </section>
 
       <BrandStory />
-      <CeoMessage />
       <ChairmanMessage />
+      <CeoMessage />
       <Timeline />
       <CiBi />
     </>

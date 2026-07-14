@@ -9,7 +9,7 @@ export default function CeoMessage() {
             CEO 인사말
           </span>
           <h2 className="text-3xl md:text-4xl font-black text-brand-dark">
-            대표이사 인사말
+            대표 인사말
           </h2>
         </div>
 
@@ -20,14 +20,14 @@ export default function CeoMessage() {
               <div className="relative w-40 h-40 rounded-2xl overflow-hidden shadow-2xl">
                 <Image
                   src="/images/ceo.png"
-                  alt="대표이사 박옥희"
+                  alt="대표 박옥희"
                   fill
                   className="object-cover"
                 />
               </div>
               <div className="text-center">
                 <p className="font-black text-brand-dark">박옥희</p>
-                <p className="text-brand-gray text-sm">유아파크골프 대표이사</p>
+                <p className="text-brand-gray text-sm">유아파크골프 대표</p>
               </div>
             </div>
 
@@ -36,7 +36,7 @@ export default function CeoMessage() {
               <div className="relative mb-6">
                 <span className="text-8xl text-brand-green/15 font-serif leading-none absolute -top-4 -left-2">"</span>
                 <p className="text-lg text-brand-dark leading-relaxed font-medium relative z-10 pt-4">
-                  안녕하십니까. 유아파크골프 대표이사 박옥희입니다.
+                  안녕하십니까. 유아파크골프 대표 박옥희입니다.
                 </p>
               </div>
 
@@ -68,7 +68,7 @@ export default function CeoMessage() {
               <div className="mt-8 pt-6 border-t border-gray-100 flex items-center gap-4">
                 <div>
                   <p className="font-black text-brand-dark text-lg">박옥희</p>
-                  <p className="text-brand-gray text-sm">유아파크골프 대표이사 배상</p>
+                  <p className="text-brand-gray text-sm">유아파크골프 대표 배상</p>
                 </div>
               </div>
             </div>
