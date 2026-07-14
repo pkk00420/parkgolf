@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import BrandStory from '@/components/about/BrandStory';
 import CeoMessage from '@/components/about/CeoMessage';
+import ChairmanMessage from '@/components/about/ChairmanMessage';
 import Timeline from '@/components/about/Timeline';
 import CiBi from '@/components/about/CiBi';
 
@@ -33,6 +34,7 @@ export default function AboutPage() {
 
       <BrandStory />
       <CeoMessage />
+      <ChairmanMessage />
       <Timeline />
       <CiBi />
     </>
