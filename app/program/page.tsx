@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import CurriculumTabs from '@/components/program/CurriculumTabs';
+import KidsAgePrograms from '@/components/program/KidsAgePrograms';
 import AgeClassCards from '@/components/program/AgeClassCards';
 import InstructorGrid from '@/components/program/InstructorGrid';
 import EquipmentSection from '@/components/program/EquipmentSection';
@@ -34,6 +35,7 @@ export default function ProgramPage() {
           {/* 빠른 네비게이션 */}
           <div className="flex flex-wrap gap-3 mt-8">
             {[
+              { href: '#kids-age', label: '유아 연령별 수업' },
               { href: '#curriculum', label: '커리큘럼' },
               { href: '#age-class', label: '연령별 클래스' },
               { href: '#instructors', label: '강사 소개' },
@@ -51,6 +53,7 @@ export default function ProgramPage() {
         </div>
       </section>
 
+      <KidsAgePrograms />
       <CurriculumTabs />
       <AgeClassCards />
       <InstructorGrid />
